@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Mandatory Public Disclosure | {{ SCHOOL_NAME }}{% endblock %}
+{% block content %}
+<section class="section narrow">
+  <p class="eyebrow">Transparency</p>
+  <h1>Mandatory Public Disclosure</h1>
+  <ul class="doc-list">
+    {% for doc in documents %}
+      <li><a href="{{ doc.file.url }}">{{ doc.title }}</a> <span class="muted">({{ doc.published_on|date:"j F Y" }})</span></li>
+    {% empty %}
+      <li class="muted">Disclosure documents will be published here. Upload them from Django Admin.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

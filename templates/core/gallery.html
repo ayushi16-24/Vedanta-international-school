@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Gallery | {{ SCHOOL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <p class="eyebrow">Gallery</p>
+  <h2>Life at {{ SCHOOL_NAME }}</h2>
+  <div class="filters">
+    <button type="button" class="active" data-filter="all">All</button>
+    {% for value, label in categories %}
+      <button type="button" data-filter="{{ value }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+  <div class="gallery">
+    {% for item in images %}
+      <a class="shot" href="{{ item.image.url }}" data-category="{{ item.category }}" data-title="{{ item.title }}">
+        <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+      </a>
+    {% empty %}
+      <p class="muted">Photographs will appear here. Upload them from Django Admin.</p>
+    {% endfor %}
+  </div>
+</section>
+<div id="lightbox" class="lightbox" hidden>
+  <img src="" alt="">
+</div>
+{% endblock %}

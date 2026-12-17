@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Infrastructure | {{ SCHOOL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <p class="eyebrow">Campus &amp; Infrastructure</p>
+  <h2>Spaces Designed for Learning</h2>
+  {% include "core/partials/infrastructure_grid.html" %}
+</section>
+{% endblock %}

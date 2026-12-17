@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Academics | {{ SCHOOL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <p class="eyebrow">Academics</p>
+  <h2>Our Academic Programs</h2>
+  {% include "core/partials/level_links.html" %}
+
+  <div class="programs">
+    {% for program in programs %}
+      <article class="program">
+        <h3>{{ program.name }}</h3>
+        <p>{{ program.description }}</p>
+        <a class="btn btn-ghost" href="{% url 'admissions' %}">Enquire About This Programme</a>
+      </article>
+    {% empty %}
+      <p class="muted">Academic programmes will be listed here. Add them from Django Admin.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

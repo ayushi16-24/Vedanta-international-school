@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}News &amp; Events | {{ SCHOOL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <h2>News &amp; Events</h2>
+  <div class="news-grid">
+    {% for item in items %}
+      <a class="news-card" href="{% url 'news_detail' item.slug %}">
+        <span class="tag">{% if item.is_event %}Event{% else %}News{% endif %}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.summary }}</p>
+      </a>
+    {% empty %}
+      <p class="muted">No announcements yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

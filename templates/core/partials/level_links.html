@@ -1,0 +1,5 @@
+<div class="filters">
+  {% for slug, label in levels %}
+    <a class="btn btn-ghost" href="{% url 'level' slug %}">{{ label }}</a>
+  {% endfor %}
+</div>

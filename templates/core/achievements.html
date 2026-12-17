@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Achievements | {{ SCHOOL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <p class="eyebrow">Achievements</p>
+  <h2>Our Achievements in Numbers</h2>
+  <div class="stats">
+    {% for s in stats %}
+      <div class="stat">
+        <span class="num" data-count="{{ s.value }}">{{ s.value }}</span>{{ s.suffix }}
+        <p>{{ s.label }}</p>
+      </div>
+    {% empty %}
+      <p class="muted">Achievement figures will appear here. Add them from Django Admin.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-art{% if site.hero_image %} has-photo{% endif %}" data-parallax aria-hidden="true"{% if site.hero_image %} style="background-image: linear-gradient(rgba(23,61,50,.55), rgba(23,61,50,.55)), url('{{ site.hero_image.url }}')"{% endif %}></div>
+  <div class="hero-text" data-aos="fade-right">
+    <p class="eyebrow">{{ SCHOOL_NAME }}</p>
+    <h1>{{ site.hero_heading }}</h1>
+    <p class="lead">{{ site.hero_text }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#about">Explore Our School</a>
+      <a class="btn btn-ghost" href="#admissions">Discover Admissions</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section" data-aos="fade-up">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">About {{ SCHOOL_NAME }}</p>
+      <h2>Education Beyond the Classroom.</h2>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'about' %}">Read More About Us</a>
+  </div>
+  <p class="lead">[School introduction to be provided by the school.]</p>
+  <div class="news-grid">
+    <article class="program"><h3>Our Vision</h3><p>[Vision statement to be provided by the school.]</p></article>
+    <article class="program"><h3>Our Mission</h3><p>[Mission statement to be provided by the school.]</p></article>
+    <article class="program"><h3>Educational Philosophy</h3><p>[Philosophy and academic values to be provided by the school.]</p></article>
+    <article class="program"><h3>Holistic Development</h3><p>[Description of holistic development programmes to be provided by the school.]</p></article>
+    <article class="program"><h3>Principal's Message</h3><p>[Principal's message to be provided by the school.]</p></article>
+  </div>
+</section>
+
+<section id="programs" class="section section-alt" data-aos="fade-up">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">Academics</p>
+      <h2>Academic Programs</h2>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'academics' %}">Explore Academics</a>
+  </div>
+  {% include "core/partials/level_links.html" %}
+  <div class="programs">
+    {% for program in programs %}
+      <article class="program {% cycle 'offset' '' %}">
+        <h3>{{ program.name }}</h3>
+        <p>{{ program.description }}</p>
+      </article>
+    {% empty %}
+      <p class="muted">Academic programs will be listed here. Add them from Django Admin.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="infrastructure" class="section" data-aos="fade-up">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">Campus &amp; Infrastructure</p>
+      <h2>Spaces Designed for Learning</h2>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'infrastructure' %}">Explore Infrastructure</a>
+  </div>
+  {% include "core/partials/infrastructure_grid.html" %}
+</section>
+
+<section id="activities" class="section section-alt" data-aos="fade-up">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">Beyond Academics</p>
+      <h2>Activities &amp; Clubs</h2>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'activities' %}">Explore Activities</a>
+  </div>
+  {% include "core/partials/activities_grid.html" %}
+</section>
+
+<section id="achievements" class="section" data-aos="fade-up">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">Achievements</p>
+      <h2>Our Achievements in Numbers</h2>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'achievements' %}">View Achievements</a>
+  </div>
+  <div class="stats">
+    {% for s in stats %}
+      <div class="stat">
+        <span class="num" data-count="{{ s.value }}">{{ s.value }}</span>{{ s.suffix }}
+        <p>{{ s.label }}</p>
+      </div>
+    {% empty %}
+      <p class="muted">Achievement figures will appear here. Add them from Django Admin.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="leadership" class="section section-alt" data-aos="fade-up">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">Leadership &amp; Faculty</p>
+      <h2>Directors' and Principal's Messages</h2>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'leadership' %}">Meet Leadership &amp; Faculty</a>
+  </div>
+  <div class="news-grid">
+    <article class="program">
+      <h3>Director's Message</h3>
+      <p>[Director's message to be provided by the school.]</p>
+    </article>
+    <article class="program">
+      <h3>Principal's Message</h3>
+      <p>[Principal's message to be provided by the school.]</p>
+    </article>
+  </div>
+  {% if members %}
+    <div class="programs">
+      {% for m in members %}
+        <article class="program">
+          <span class="tag">{{ m.category }}</span>
+          <h3>{{ m.name }}</h3>
+          <p><strong>{{ m.designation }}</strong></p>
+          {% if m.qualifications %}<p>{{ m.qualifications }}</p>{% endif %}
+          {% if m.experience %}<p class="muted">{{ m.experience }}</p>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted section-note">Leadership and faculty profiles will appear here. Add them from Django Admin.</p>
+  {% endif %}
+</section>
+
+<section id="gallery" class="section" data-aos="fade-up">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">Gallery</p>
+      <h2>Life at {{ SCHOOL_NAME }}</h2>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'gallery' %}">View Full Gallery</a>
+  </div>
+  <div class="filters">
+    <button type="button" class="active" data-filter="all">All</button>
+    {% for value, label in gallery_categories %}
+      <button type="button" data-filter="{{ value }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+  <div class="gallery">
+    {% for item in gallery_images %}
+      <a class="shot" href="{{ item.image.url }}" data-category="{{ item.category }}" data-title="{{ item.title }}">
+        <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+      </a>
+    {% empty %}
+      <p class="muted">Photographs will appear here. Upload them from Django Admin.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="news" class="section section-alt" data-aos="fade-up">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">News &amp; Events</p>
+      <h2>Latest News &amp; Events</h2>
+    </div>
+    <a class="btn btn-ghost" href="{% url 'news_list' %}">View All News &amp; Events</a>
+  </div>
+  <div class="news-grid">
+    {% for item in latest %}
+      <a class="news-card" href="{% url 'news_detail' item.slug %}">
+        <span class="tag">{% if item.is_event %}Event{% else %}News{% endif %}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.summary }}</p>
+      </a>
+    {% empty %}
+      <p class="muted">No announcements yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="testimonials" class="section testimonials" data-aos="fade-up">
+  <p class="eyebrow">Community</p>
+  <h2>Voices of Our Community</h2>
+  <div class="slider">
+    {% for t in testimonials %}
+      <blockquote class="slide{% if forloop.first %} active{% endif %}">
+        <p>{{ t.quote }}</p>
+        <cite>{{ t.author_name }}, {{ t.relation }}</cite>
+      </blockquote>
+    {% empty %}
+      <p class="muted">Testimonials will appear here. Add them from Django Admin.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="admissions" class="section section-alt" data-aos="fade-up">
+  <div class="split-grid">
+    <div>
+      <p class="eyebrow">Admissions</p>
+      <h2>Begin Your Journey With Us.</h2>
+      <p class="lead">Admission process, eligibility, important dates and required documents will be published here. Update them from Django Admin.</p>
+      <a class="btn btn-ghost" href="{% url 'admissions' %}">Open Admissions Page</a>
+    </div>
+    <div class="card-box">
+      <h3>Admission Enquiry</h3>
+      {% url 'admissions' as admissions_url %}
+      {% include "core/partials/enquiry_form.html" with form=admission_form form_action=admissions_url submit_label="Submit Enquiry" %}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section" data-aos="fade-up">
+  <div class="split-grid">
+    <div>
+      <p class="eyebrow">Contact Us</p>
+      <h2>We'd Love to Hear From You</h2>
+      <p><strong>Address:</strong> {{ site.address|default:"[To be provided by the school.]"|linebreaksbr }}</p>
+      <p><strong>Phone:</strong> {{ site.phone|default:"[To be provided by the school.]" }}</p>
+      <p><strong>Email:</strong> {{ site.email|default:"[To be provided by the school.]" }}</p>
+      <a class="btn btn-ghost" href="{% url 'contact' %}">Open Contact Page</a>
+
+      <div class="disclosure-box">
+        <p class="eyebrow">Transparency</p>
+        <h3>Mandatory Public Disclosure</h3>
+        <ul class="doc-list">
+          {% for doc in documents %}
+            <li><a href="{{ doc.file.url }}">{{ doc.title }}</a> <span class="muted">({{ doc.published_on|date:"j F Y" }})</span></li>
+          {% empty %}
+            <li class="muted">Disclosure documents will be published here. Upload them from Django Admin.</li>
+          {% endfor %}
+        </ul>
+        <a class="btn btn-ghost" href="{% url 'disclosure' %}">View Public Disclosure</a>
+      </div>
+    </div>
+    <div class="card-box">
+      <h3>Send Us a Message</h3>
+      {% url 'contact' as contact_url %}
+      {% include "core/partials/enquiry_form.html" with form=contact_form form_action=contact_url submit_label="Send Message" %}
+    </div>
+  </div>
+</section>
+
+<div id="lightbox" class="lightbox" hidden>
+  <img src="" alt="">
+</div>
+{% endblock %}

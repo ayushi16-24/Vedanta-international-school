@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ level }} | {{ SCHOOL_NAME }}{% endblock %}
+{% block content %}
+<section class="section narrow" data-aos="fade-up">
+  <p class="eyebrow">Academics</p>
+  <h1>{{ level }}</h1>
+  <p class="lead">[Introduction to {{ level }} to be provided by the school.]</p>
+</section>
+<section class="section narrow" data-aos="fade-up">
+  <h2>Learning Approach</h2>
+  <p>[Learning approach for {{ level }} to be provided by the school.]</p>
+  <p class="muted">[Photographs for this level can be added to the gallery from Django Admin.]</p>
+  <a class="btn btn-primary" href="{% url 'admissions' %}">Discover Admissions</a>
+  <a class="btn btn-ghost" href="{% url 'academics' %}">All Academic Programmes</a>
+</section>
+{% endblock %}

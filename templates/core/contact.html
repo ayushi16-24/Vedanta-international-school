@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Contact Us | {{ SCHOOL_NAME }}{% endblock %}
+{% block content %}
+<section class="section narrow">
+  <p class="eyebrow">Contact Us</p>
+  <h2>We'd Love to Hear From You</h2>
+  <p><strong>Address:</strong> {{ site.address|default:"[To be provided by the school.]"|linebreaksbr }}</p>
+  <p><strong>Phone:</strong> {{ site.phone|default:"[To be provided by the school.]" }}</p>
+  <p><strong>Email:</strong> {{ site.email|default:"[To be provided by the school.]" }}</p>
+
+  {% include "core/partials/enquiry_form.html" with submit_label="Send Message" %}
+</section>
+{% endblock %}

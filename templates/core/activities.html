@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Activities | {{ SCHOOL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <p class="eyebrow">Beyond Academics</p>
+  <h2>Activities &amp; Clubs</h2>
+  {% include "core/partials/activities_grid.html" %}
+</section>
+{% endblock %}

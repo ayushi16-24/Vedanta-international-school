@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Admissions | {{ SCHOOL_NAME }}{% endblock %}
+{% block content %}
+<section class="section narrow">
+  <h2>Begin Your Journey With Us.</h2>
+  <p class="lead">Admission process, eligibility, important dates and required documents will be published here. Update them from Django Admin.</p>
+
+  {% include "core/partials/enquiry_form.html" with submit_label="Submit Enquiry" %}
+</section>
+{% endblock %}
