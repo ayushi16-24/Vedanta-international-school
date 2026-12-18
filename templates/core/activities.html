@@ -1,9 +1,21 @@
 {% extends "base.html" %}
 {% block title %}Activities | {{ SCHOOL_NAME }}{% endblock %}
+
 {% block content %}
-<section class="section">
-  <p class="eyebrow">Beyond Academics</p>
-  <h2>Activities &amp; Clubs</h2>
-  {% include "core/partials/activities_grid.html" %}
+<section class="page-banner">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>/</span><span>Activities</span>
+    </nav>
+    <p class="eyebrow">Beyond Academics</p>
+    <h1>Activities &amp; Clubs</h1>
+    <p class="lead">Sports, creative arts, cultural events, and student leadership programmes that cultivate well-rounded character.</p>
+  </div>
+</section>
+
+<section class="section" data-aos="fade-up">
+  <div class="container">
+    {% include "core/partials/activities_grid.html" %}
+  </div>
 </section>
 {% endblock %}

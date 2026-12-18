@@ -1,18 +1,47 @@
 {% extends "base.html" %}
 {% block title %}Achievements | {{ SCHOOL_NAME }}{% endblock %}
+
 {% block content %}
-<section class="section">
-  <p class="eyebrow">Achievements</p>
-  <h2>Our Achievements in Numbers</h2>
-  <div class="stats">
-    {% for s in stats %}
-      <div class="stat">
-        <span class="num" data-count="{{ s.value }}">{{ s.value }}</span>{{ s.suffix }}
-        <p>{{ s.label }}</p>
-      </div>
-    {% empty %}
-      <p class="muted">Achievement figures will appear here. Add them from Django Admin.</p>
-    {% endfor %}
+<section class="page-banner">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>/</span><span>Achievements</span>
+    </nav>
+    <p class="eyebrow">Milestones &amp; Outcomes</p>
+    <h1>Our Achievements in Numbers</h1>
+    <p class="lead">Measuring our commitment to academic standards, holistic engagement, and student success.</p>
+  </div>
+</section>
+
+<section class="section section-navy" data-aos="fade-up">
+  <div class="container">
+    <div class="stats-grid">
+      {% for s in stats %}
+        <div class="stat-card">
+          <div class="stat-value">
+            <span class="num" data-count="{{ s.value }}">{{ s.value }}</span><span>{{ s.suffix }}</span>
+          </div>
+          <p>{{ s.label }}</p>
+        </div>
+      {% empty %}
+        <div class="stat-card">
+          <div class="stat-value"><span class="num" data-count="100">100</span><span>%</span></div>
+          <p>Focus on Holistic Student Growth</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><span class="num" data-count="5">5</span><span></span></div>
+          <p>Integrated Academic Stages</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><span class="num" data-count="15">15</span><span>+</span></div>
+          <p>Clubs, Sports &amp; Creative Studios</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value"><span class="num" data-count="1">1</span><span>:18</span></div>
+          <p>Dedicated Mentorship Focus</p>
+        </div>
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endblock %}

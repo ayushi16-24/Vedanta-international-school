@@ -1,21 +1,77 @@
 {% extends "base.html" %}
 {% block title %}Academics | {{ SCHOOL_NAME }}{% endblock %}
-{% block content %}
-<section class="section">
-  <p class="eyebrow">Academics</p>
-  <h2>Our Academic Programs</h2>
-  {% include "core/partials/level_links.html" %}
 
-  <div class="programs">
-    {% for program in programs %}
-      <article class="program">
-        <h3>{{ program.name }}</h3>
-        <p>{{ program.description }}</p>
-        <a class="btn btn-ghost" href="{% url 'admissions' %}">Enquire About This Programme</a>
-      </article>
-    {% empty %}
-      <p class="muted">Academic programmes will be listed here. Add them from Django Admin.</p>
-    {% endfor %}
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>/</span><span>Academics</span>
+    </nav>
+    <p class="eyebrow">Academic Excellence</p>
+    <h1>Our Academic Programmes</h1>
+    <p class="lead">A cohesive educational continuum from Pre-Primary to Senior Secondary designed around deep understanding and real-world readiness.</p>
+  </div>
+</section>
+
+<section class="section" data-aos="fade-up">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Learning Stages</p>
+        <h2>Explore by Grade Stage</h2>
+      </div>
+    </div>
+    {% include "core/partials/level_links.html" %}
+  </div>
+</section>
+
+<section class="section section-alt" data-aos="fade-up">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Curriculum Pillars</p>
+        <h2>Academic Tracks &amp; Initiatives</h2>
+      </div>
+    </div>
+    <div class="cards-grid">
+      {% for program in programs %}
+        <article class="card card-accent" style="justify-content:space-between;gap:1.25rem;">
+          <div>
+            <span class="tag">Academic Programme</span>
+            <h3>{{ program.name }}</h3>
+            <p>{{ program.description }}</p>
+          </div>
+          <div>
+            <a class="btn btn-outline" href="{% url 'admissions' %}">Enquire About This Programme</a>
+          </div>
+        </article>
+      {% empty %}
+        <article class="card card-accent" style="justify-content:space-between;gap:1.25rem;">
+          <div>
+            <span class="tag">Early Years &amp; Primary</span>
+            <h3>Foundational Literacy &amp; Numeracy</h3>
+            <p>Activity-rich learning that nurtures language fluency, mathematical thinking, curiosity, and social confidence.</p>
+          </div>
+          <div><a class="btn btn-outline" href="{% url 'admissions' %}">Enquire About Admissions</a></div>
+        </article>
+        <article class="card card-accent" style="justify-content:space-between;gap:1.25rem;">
+          <div>
+            <span class="tag">STEM &amp; Innovation</span>
+            <h3>Sciences, Mathematics &amp; Computing</h3>
+            <p>Hands-on laboratory exploration, problem-solving, and computational thinking across middle and senior grades.</p>
+          </div>
+          <div><a class="btn btn-outline" href="{% url 'admissions' %}">Enquire About Admissions</a></div>
+        </article>
+        <article class="card card-accent" style="justify-content:space-between;gap:1.25rem;">
+          <div>
+            <span class="tag">Humanities &amp; Expression</span>
+            <h3>Languages, Social Sciences &amp; Arts</h3>
+            <p>Structured communication, critical reading, civic understanding, and creative appreciation.</p>
+          </div>
+          <div><a class="btn btn-outline" href="{% url 'admissions' %}">Enquire About Admissions</a></div>
+        </article>
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endblock %}

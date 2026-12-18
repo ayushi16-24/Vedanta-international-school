@@ -1,9 +1,21 @@
 {% extends "base.html" %}
 {% block title %}Infrastructure | {{ SCHOOL_NAME }}{% endblock %}
+
 {% block content %}
-<section class="section">
-  <p class="eyebrow">Campus &amp; Infrastructure</p>
-  <h2>Spaces Designed for Learning</h2>
-  {% include "core/partials/infrastructure_grid.html" %}
+<section class="page-banner">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>/</span><span>Infrastructure</span>
+    </nav>
+    <p class="eyebrow">Campus &amp; Facilities</p>
+    <h1>Spaces Designed for Learning</h1>
+    <p class="lead">Modern classrooms, specialised laboratories, rich library spaces, and outdoor grounds built for safe, inspiring education.</p>
+  </div>
+</section>
+
+<section class="section" data-aos="fade-up">
+  <div class="container">
+    {% include "core/partials/infrastructure_grid.html" %}
+  </div>
 </section>
 {% endblock %}

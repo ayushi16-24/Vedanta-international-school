@@ -1,21 +1,70 @@
 {% extends "base.html" %}
-{% block title %}About | {{ SCHOOL_NAME }}{% endblock %}
+{% load static %}
+{% block title %}About Us | {{ SCHOOL_NAME }}{% endblock %}
+
 {% block content %}
-<section class="section narrow">
-  <p class="eyebrow">About {{ SCHOOL_NAME }}</p>
-  <h1>Education Beyond the Classroom.</h1>
-  <p class="lead">[School introduction to be provided by the school.]</p>
+<section class="page-banner">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>/</span><span>About Us</span>
+    </nav>
+    <p class="eyebrow">About {{ SCHOOL_NAME }}</p>
+    <h1>Education Beyond the Classroom</h1>
+    <p class="lead">Cultivating intellectual curiosity, timeless values, and confident global citizenship across every stage of learning.</p>
+  </div>
 </section>
-<section class="section narrow">
-  <h2>Our Vision</h2>
-  <p>[Vision statement to be provided by the school.]</p>
-  <h2>Our Mission</h2>
-  <p>[Mission statement to be provided by the school.]</p>
-  <h2>Educational Philosophy</h2>
-  <p>[Philosophy and academic values to be provided by the school.]</p>
-  <h2>Holistic Development</h2>
-  <p>[Description of holistic development programmes to be provided by the school.]</p>
-  <h2>Principal's Message</h2>
-  <p>[Principal's message to be provided by the school.]</p>
+
+<section class="section" data-aos="fade-up">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-showcase">
+        <div class="about-photo-wrap">
+          <img
+            src="{% if site.hero_image %}{{ site.hero_image.url }}{% else %}{% static 'images/campus-hero.jpg' %}{% endif %}"
+            alt="{{ SCHOOL_NAME }} Campus"
+          >
+        </div>
+        <div class="about-photo-caption">
+          <span class="tag">Our Identity</span>
+          <h3>A Sanctuary for Purposeful Learning</h3>
+          <p class="muted" style="margin-bottom:0;">{{ SCHOOL_NAME }} provides a calm, disciplined, and stimulating environment where academic excellence goes hand in hand with emotional resilience, ethical character, and creative expression.</p>
+        </div>
+      </div>
+
+      <div class="about-pillars">
+        <article class="card card-accent">
+          <h3>Our Vision</h3>
+          <p>To inspire lifelong learners who combine intellectual depth, moral integrity, and global awareness to contribute meaningfully to society.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Our Mission</h3>
+          <p>To deliver balanced, student-centred education through inquiry-led teaching, contemporary infrastructure, and authentic family partnerships.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Educational Philosophy</h3>
+          <p>Every learner is unique. Our pedagogy prioritises conceptual clarity, analytical curiosity, and joyful discovery over rote learning.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Holistic Development</h3>
+          <p>Through athletics, visual and performing arts, leadership clubs, and community values, students grow into confident, compassionate young adults.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" data-aos="fade-up">
+  <div class="container container-narrow">
+    <article class="message-card">
+      <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+      <p class="eyebrow">Leadership Reflection</p>
+      <h2>Principal's Message</h2>
+      <p class="lead" style="margin-bottom:0;">Education at {{ SCHOOL_NAME }} is an invitation to wonder, question, and grow with dignity. Our dedicated educators walk beside every student, nurturing academic excellence alongside empathy, discipline, and courage.</p>
+      <div style="margin-top:1.5rem;display:flex;gap:0.85rem;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="{% url 'leadership' %}">Meet Leadership &amp; Faculty</a>
+        <a class="btn btn-outline" href="{% url 'admissions' %}">Apply for Admission</a>
+      </div>
+    </article>
+  </div>
 </section>
 {% endblock %}

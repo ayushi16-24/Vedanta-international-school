@@ -1,38 +1,90 @@
 {% extends "base.html" %}
 {% block title %}Leadership &amp; Faculty | {{ SCHOOL_NAME }}{% endblock %}
+
 {% block content %}
-<section class="section">
-  <p class="eyebrow">Leadership &amp; Faculty</p>
-  <h2>Directors' and Principal's Messages</h2>
-  <p>[Director's message to be provided by the school.]</p>
-  <p>[Principal's message to be provided by the school.]</p>
-</section>
-<section class="section">
-  <h2>Leadership</h2>
-  <div class="programs">
-    {% for m in members %}{% if m.category == "Leadership" %}
-      <article class="program" data-aos="fade-up">
-        <h3>{{ m.name }}</h3>
-        <p><strong>{{ m.designation }}</strong></p>
-        {% if m.qualifications %}<p>{{ m.qualifications }}</p>{% endif %}
-        {% if m.experience %}<p class="muted">{{ m.experience }}</p>{% endif %}
-      </article>
-    {% endif %}{% empty %}
-      <p class="muted">Leadership profiles will appear here. Add them from Django Admin.</p>
-    {% endfor %}
+<section class="page-banner">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>/</span><span>Leadership &amp; Faculty</span>
+    </nav>
+    <p class="eyebrow">Leadership &amp; Faculty</p>
+    <h1>Guiding Voices &amp; Educators</h1>
+    <p class="lead">Dedicated academic leaders and experienced teachers committed to nurturing every learner's potential.</p>
   </div>
 </section>
-<section class="section">
-  <h2>Faculty</h2>
-  <div class="programs">
-    {% for m in members %}{% if m.category == "Faculty" %}
-      <article class="program" data-aos="fade-up">
-        <h3>{{ m.name }}</h3>
-        <p><strong>{{ m.designation }}</strong></p>
-        {% if m.qualifications %}<p>{{ m.qualifications }}</p>{% endif %}
-        {% if m.experience %}<p class="muted">{{ m.experience }}</p>{% endif %}
+
+<section class="section" data-aos="fade-up">
+  <div class="container">
+    <div class="leadership-messages">
+      <article class="message-card">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <h2>Director's Message</h2>
+        <p class="muted">At {{ SCHOOL_NAME }}, our vision is to create an inspiring institution where academic ambition, moral integrity, and joyful discovery thrive together for every child.</p>
       </article>
-    {% endif %}{% endfor %}
+      <article class="message-card">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <h2>Principal's Message</h2>
+        <p class="muted">We believe every student carries distinct promise. Through thoughtful mentorship and strong partnerships with parents, our faculty guide students to become thoughtful, resilient citizens.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" data-aos="fade-up">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Academic Stewardship</p>
+        <h2>Leadership</h2>
+      </div>
+    </div>
+    <div class="cards-grid">
+      {% for m in members %}{% if m.category == "Leadership" %}
+        <article class="faculty-card">
+          <div class="faculty-avatar">
+            {% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ m.name }}" loading="lazy">{% else %}<span>{{ m.name|slice:":1" }}</span>{% endif %}
+          </div>
+          <div>
+            <span class="tag">{{ m.category }}</span>
+            <h3>{{ m.name }}</h3>
+            <p style="margin:0 0 0.35rem;font-weight:600;color:var(--navy);">{{ m.designation }}</p>
+            {% if m.qualifications %}<p class="muted" style="margin:0;font-size:0.88rem;">{{ m.qualifications }}</p>{% endif %}
+            {% if m.experience %}<p class="muted" style="margin:0.2rem 0 0;font-size:0.84rem;">{{ m.experience }}</p>{% endif %}
+          </div>
+        </article>
+      {% endif %}{% empty %}
+        <p class="muted">Leadership profiles published in Django Admin will appear here.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" data-aos="fade-up">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Mentors &amp; Educators</p>
+        <h2>Faculty</h2>
+      </div>
+    </div>
+    <div class="cards-grid">
+      {% for m in members %}{% if m.category == "Faculty" %}
+        <article class="faculty-card">
+          <div class="faculty-avatar">
+            {% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ m.name }}" loading="lazy">{% else %}<span>{{ m.name|slice:":1" }}</span>{% endif %}
+          </div>
+          <div>
+            <span class="tag">{{ m.category }}</span>
+            <h3>{{ m.name }}</h3>
+            <p style="margin:0 0 0.35rem;font-weight:600;color:var(--navy);">{{ m.designation }}</p>
+            {% if m.qualifications %}<p class="muted" style="margin:0;font-size:0.88rem;">{{ m.qualifications }}</p>{% endif %}
+            {% if m.experience %}<p class="muted" style="margin:0.2rem 0 0;font-size:0.84rem;">{{ m.experience }}</p>{% endif %}
+          </div>
+        </article>
+      {% endif %}{% empty %}
+        <p class="muted">Faculty profiles published in Django Admin will appear here.</p>
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endblock %}

@@ -1,16 +1,30 @@
 {% extends "base.html" %}
 {% block title %}{{ level }} | {{ SCHOOL_NAME }}{% endblock %}
+
 {% block content %}
-<section class="section narrow" data-aos="fade-up">
-  <p class="eyebrow">Academics</p>
-  <h1>{{ level }}</h1>
-  <p class="lead">[Introduction to {{ level }} to be provided by the school.]</p>
+<section class="page-banner">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'academics' %}">Academics</a><span>/</span><span>{{ level }}</span>
+    </nav>
+    <p class="eyebrow">Academic Stage</p>
+    <h1>{{ level }}</h1>
+    <p class="lead">Structured, age-appropriate learning at {{ SCHOOL_NAME }} designed to foster curiosity, mastery, and confidence during the {{ level }} years.</p>
+  </div>
 </section>
-<section class="section narrow" data-aos="fade-up">
-  <h2>Learning Approach</h2>
-  <p>[Learning approach for {{ level }} to be provided by the school.]</p>
-  <p class="muted">[Photographs for this level can be added to the gallery from Django Admin.]</p>
-  <a class="btn btn-primary" href="{% url 'admissions' %}">Discover Admissions</a>
-  <a class="btn btn-ghost" href="{% url 'academics' %}">All Academic Programmes</a>
+
+<section class="section" data-aos="fade-up">
+  <div class="container container-narrow">
+    <div class="card-box">
+      <span class="tag">{{ level }} Curriculum</span>
+      <h2>Learning Approach</h2>
+      <p class="lead" style="margin-bottom:1.25rem;">Our {{ level }} wing blends clear conceptual instruction, guided inquiry, collaborative classroom dialogue, and regular formative mentorship so every student progresses with confidence.</p>
+      <p class="muted">Co-curricular activities, reading enrichment, laboratory engagement, and life-skills development are woven seamlessly into each week. Campus and classroom photographs for this stage are showcased in our Gallery.</p>
+      <div style="margin-top:2rem;display:flex;gap:0.85rem;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="{% url 'admissions' %}">Apply for {{ level }}</a>
+        <a class="btn btn-outline" href="{% url 'academics' %}">All Academic Programmes</a>
+      </div>
+    </div>
+  </div>
 </section>
 {% endblock %}

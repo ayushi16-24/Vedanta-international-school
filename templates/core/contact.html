@@ -1,13 +1,65 @@
 {% extends "base.html" %}
 {% block title %}Contact Us | {{ SCHOOL_NAME }}{% endblock %}
-{% block content %}
-<section class="section narrow">
-  <p class="eyebrow">Contact Us</p>
-  <h2>We'd Love to Hear From You</h2>
-  <p><strong>Address:</strong> {{ site.address|default:"[To be provided by the school.]"|linebreaksbr }}</p>
-  <p><strong>Phone:</strong> {{ site.phone|default:"[To be provided by the school.]" }}</p>
-  <p><strong>Email:</strong> {{ site.email|default:"[To be provided by the school.]" }}</p>
 
-  {% include "core/partials/enquiry_form.html" with submit_label="Send Message" %}
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>/</span><span>Contact Us</span>
+    </nav>
+    <p class="eyebrow">Contact Us</p>
+    <h1>We'd Love to Hear From You</h1>
+    <p class="lead">Connect with our administration office for campus tours, admissions support, or parent enquiries.</p>
+  </div>
+</section>
+
+<section class="section" data-aos="fade-up">
+  <div class="container">
+    <div class="split-grid">
+      <div>
+        <p class="eyebrow">School Office</p>
+        <h2>Campus Contact Details</h2>
+
+        <div class="contact-info-list">
+          <div class="contact-info-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <small>Address</small>
+              <p>{{ site.address|default:"School address available from the administration office."|linebreaksbr }}</p>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <small>Phone</small>
+              <p>{{ site.phone|default:"School helpline available during office hours." }}</p>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <small>Email</small>
+              <p>{{ site.email|default:"School office email can be configured in Django Admin." }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <span class="tag">Write to Us</span>
+        <h3>Send Us a Message</h3>
+        <p class="muted" style="margin:0;font-size:0.92rem;">Our school office responds to all enquiries within working hours.</p>
+        {% include "core/partials/enquiry_form.html" with submit_label="Send Message" %}
+      </div>
+    </div>
+  </div>
 </section>
 {% endblock %}

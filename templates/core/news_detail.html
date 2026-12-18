@@ -1,11 +1,26 @@
 {% extends "base.html" %}
 {% block title %}{{ item.title }} | {{ SCHOOL_NAME }}{% endblock %}
+
 {% block content %}
-<article class="section narrow">
-  <p class="eyebrow">{% if item.is_event %}Event{% else %}News{% endif %} &middot; {{ item.published_on|date:"j F Y" }}</p>
-  <h1>{{ item.title }}</h1>
-  {% if item.image %}<img class="detail-image" src="{{ item.image.url }}" alt="{{ item.title }}">{% endif %}
-  <div class="body">{{ item.body|linebreaks }}</div>
-  <a class="btn btn-ghost" href="{% url 'news_list' %}">Back to News &amp; Events</a>
+<section class="page-banner">
+  <div class="container container-narrow">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'news_list' %}">News &amp; Events</a><span>/</span><span>Article</span>
+    </nav>
+    <p class="eyebrow">{% if item.is_event %}Event{% else %}News{% endif %} &middot; {{ item.published_on|date:"j F Y" }}</p>
+    <h1>{{ item.title }}</h1>
+  </div>
+</section>
+
+<article class="section" data-aos="fade-up">
+  <div class="container container-narrow">
+    <div class="card-box">
+      {% if item.image %}<img class="detail-image" src="{{ item.image.url }}" alt="{{ item.title }}">{% endif %}
+      <div class="body">{{ item.body|linebreaks }}</div>
+      <div style="margin-top:2rem;">
+        <a class="btn btn-outline" href="{% url 'news_list' %}">&larr; Back to News &amp; Events</a>
+      </div>
+    </div>
+  </div>
 </article>
 {% endblock %}

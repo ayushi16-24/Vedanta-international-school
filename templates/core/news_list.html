@@ -1,18 +1,43 @@
 {% extends "base.html" %}
 {% block title %}News &amp; Events | {{ SCHOOL_NAME }}{% endblock %}
+
 {% block content %}
-<section class="section">
-  <h2>News &amp; Events</h2>
-  <div class="news-grid">
-    {% for item in items %}
-      <a class="news-card" href="{% url 'news_detail' item.slug %}">
-        <span class="tag">{% if item.is_event %}Event{% else %}News{% endif %}</span>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.summary }}</p>
-      </a>
-    {% empty %}
-      <p class="muted">No announcements yet.</p>
-    {% endfor %}
+<section class="page-banner">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a><span>/</span><span>News &amp; Events</span>
+    </nav>
+    <p class="eyebrow">Campus Chronicles</p>
+    <h1>News &amp; Events</h1>
+    <p class="lead">Announcements, academic highlights, cultural gatherings, and upcoming school calendar events.</p>
+  </div>
+</section>
+
+<section class="section" data-aos="fade-up">
+  <div class="container">
+    <div class="news-grid">
+      {% for item in items %}
+        <a class="news-card" href="{% url 'news_detail' item.slug %}">
+          {% if item.image %}
+            <div class="news-card-media">
+              <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">
+            </div>
+          {% endif %}
+          <div class="news-card-body">
+            <span class="tag">{% if item.is_event %}Event{% else %}News{% endif %}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.summary }}</p>
+            <div class="news-meta">{{ item.published_on|date:"j F Y" }}</div>
+          </div>
+        </a>
+      {% empty %}
+        <div class="card-box" style="grid-column:1 / -1;">
+          <span class="tag">Announcements</span>
+          <h3>Stay Tuned for Campus Updates</h3>
+          <p class="muted" style="margin:0;">School news articles and upcoming event notices published from Django Admin will appear here.</p>
+        </div>
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endblock %}

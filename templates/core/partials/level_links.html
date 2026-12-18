@@ -1,5 +1,11 @@
-<div class="filters">
+<div class="stage-grid">
   {% for slug, label in levels %}
-    <a class="btn btn-ghost" href="{% url 'level' slug %}">{{ label }}</a>
+    <a class="stage-card" href="{% url 'level' slug %}">
+      <div>
+        <div class="stage-num">Stage 0{{ forloop.counter }}</div>
+        <div class="stage-title">{{ label }}</div>
+      </div>
+      <span class="stage-arrow">Explore Stage &rarr;</span>
+    </a>
   {% endfor %}
 </div>
