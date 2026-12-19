@@ -49,8 +49,8 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "vedanta.urls"
-WSGI_APPLICATION = "vedanta.wsgi.application"
+ROOT_URLCONF = "vadanta.urls"
+WSGI_APPLICATION = "vadanta.wsgi.application"
 
 TEMPLATES = [
     {

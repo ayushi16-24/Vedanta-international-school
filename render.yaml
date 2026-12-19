@@ -10,7 +10,7 @@ services:
     runtime: python
     plan: free
     buildCommand: "bash build.sh"
-    startCommand: "gunicorn vedanta.wsgi:application"
+    startCommand: "gunicorn vadanta.wsgi:application"
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.8"
