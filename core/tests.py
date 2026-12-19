@@ -25,7 +25,7 @@ class PageTests(TestCase):
         self.assertEqual(self.client.get("/academics/bogus/").status_code, 404)
 
     def test_school_name_on_home_page(self):
-        self.assertContains(self.client.get(reverse("home")), "VEDANTA INTERNATIONAL SCHOOL")
+        self.assertContains(self.client.get(reverse("home")), "VADANTA INTERNATIONAL SCHOOL")
 
     def test_home_page_includes_all_page_sections_and_links(self):
         Program.objects.create(name="STEM Track", description="Hands-on science")

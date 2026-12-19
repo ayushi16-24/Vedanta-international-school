@@ -160,7 +160,7 @@ class Testimonial(models.Model):
 class SiteSettings(models.Model):
     hero_heading = models.CharField(max_length=200, default="Where Curiosity Meets Excellence.")
     hero_text = models.TextField(
-        default="At Vedanta International School, we nurture curiosity, encourage innovation, "
+        default="At Vadanta International School, we nurture curiosity, encourage innovation, "
                 "and empower students to become confident, responsible global citizens."
     )
     hero_image = models.ImageField(upload_to="site/", blank=True, help_text="Full-width campus photo for the hero.")

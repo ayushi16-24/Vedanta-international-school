@@ -1,4 +1,4 @@
-# VEDANTA INTERNATIONAL SCHOOL: Website
+# VADANTA INTERNATIONAL SCHOOL: Website
 
 Django project for the school website (core version).
 
